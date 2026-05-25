@@ -1,0 +1,11 @@
+{
+  "name": "singapore-housing-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-browser-data.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

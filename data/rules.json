@@ -1,0 +1,312 @@
+[
+  {
+    "id": "rule-hdb-start-with-hfe",
+    "description": "Route HDB-oriented users to HFE as an early gating step.",
+    "when": {
+      "any": [
+        { "field": "interests", "includesAny": ["bto", "sbf", "open-booking", "hdb-resale"] },
+        { "field": "needs", "includesAny": ["eligibility", "grants", "loans"] }
+      ]
+    },
+    "outcome": {
+      "title": "Start with HDB eligibility and HFE",
+      "summary": "Apply for or review your HFE pathway before committing to an HDB flat route, grant assumption, or HDB loan assumption.",
+      "priority": 10,
+      "factIds": ["fact-hfe-is-gating-step", "fact-hdb-loan-assessed"],
+      "actions": [
+        "Prepare household, income, citizenship, ownership, and financing information.",
+        "Treat any grant or HDB-loan output here as preliminary until HFE/HDB assessment is completed."
+      ],
+      "status": "verified-official",
+      "caveat": "Final HDB eligibility, grant eligibility, and HDB loan amount depend on HDB assessment."
+    }
+  },
+  {
+    "id": "rule-single-sg-citizen-35-plus",
+    "description": "Flag the official HDB singles route for Singapore Citizen singles aged 35 and above.",
+    "when": {
+      "all": [
+        { "field": "householdType", "equals": "single" },
+        { "field": "citizenship", "equals": "sc" },
+        { "field": "age", "gte": 35 }
+      ]
+    },
+    "outcome": {
+      "title": "Review the HDB singles route",
+      "summary": "HDB has a singles route for buying on your own, plus a route for two or more singles buying together.",
+      "priority": 20,
+      "factIds": ["fact-singles-route-exists"],
+      "actions": [
+        "Check whether you are buying alone or with other singles.",
+        "Use HFE to verify the exact flat, grant, loan, and income conditions that apply."
+      ],
+      "status": "verified-official",
+      "caveat": "Age and citizenship are only starting filters; full eligibility depends on HDB rules and HFE."
+    }
+  },
+  {
+    "id": "rule-single-under-35",
+    "description": "Avoid overclaiming for singles below 35.",
+    "when": {
+      "all": [
+        { "field": "householdType", "equals": "single" },
+        { "field": "age", "lt": 35 }
+      ]
+    },
+    "outcome": {
+      "title": "Treat single-buyer HDB options as not yet confirmed",
+      "summary": "The official singles route is age-sensitive. Before age 35, the guide should avoid presenting the age-35 singles pathway as available.",
+      "priority": 20,
+      "factIds": ["fact-singles-route-exists"],
+      "actions": [
+        "Use this stage for planning, CPF readiness, budget, and understanding future pathways.",
+        "Re-check official HDB rules close to age 35 because policies can change."
+      ],
+      "status": "caution",
+      "caveat": "Other family or special routes may exist; this rule only covers the simple single-buyer route."
+    }
+  },
+  {
+    "id": "rule-new-flat-process",
+    "description": "Show the new-flat lifecycle for BTO, SBF, and open booking interests.",
+    "when": {
+      "any": [
+        { "field": "interests", "includesAny": ["bto", "sbf", "open-booking"] }
+      ]
+    },
+    "outcome": {
+      "title": "Follow the new HDB flat lifecycle",
+      "summary": "For BTO, SBF, and open booking, structure the journey around eligibility, mode of sale, application, booking, agreement, keys, and ownership conditions.",
+      "priority": 30,
+      "factIds": ["fact-new-flat-process-stages"],
+      "actions": [
+        "Compare BTO, SBF, and open booking by timeline, location, and available flat supply.",
+        "Track milestones and required payments at each HDB stage."
+      ],
+      "status": "verified-official",
+      "caveat": "Sales exercise details, project classification, ballot priority, and deadlines must be read from the specific HDB exercise."
+    }
+  },
+  {
+    "id": "rule-first-timer-benefits",
+    "description": "Show first-timer grant and allocation checks.",
+    "when": {
+      "all": [
+        { "field": "buyerStatus", "equals": "first-timer" },
+        { "field": "interests", "includesAny": ["bto", "sbf", "open-booking", "hdb-resale"] }
+      ]
+    },
+    "outcome": {
+      "title": "Check first-timer grant and priority pathways",
+      "summary": "First-timer status can affect HDB grant assessment and BTO application priority, so the guide should ask grant and applicant-category questions early.",
+      "priority": 25,
+      "factIds": ["fact-first-timer-ehg-maxima", "fact-first-timer-bto-allocation"],
+      "actions": [
+        "Collect household income, employment history, citizenship makeup, family/single route, and intended flat type.",
+        "Separate grant amount estimates from HFE-confirmed grant eligibility and current launch allocation rules."
+      ],
+      "status": "verified-official",
+      "caveat": "First-timer status alone does not guarantee a grant, priority category, queue number, or flat booking outcome."
+    }
+  },
+  {
+    "id": "rule-hdb-loan-path",
+    "description": "Show HDB loan workflow and HDB-specific caveats.",
+    "when": {
+      "any": [
+        { "field": "loanPreference", "equals": "hdb-loan" },
+        { "field": "needs", "includesAny": ["loans", "downpayment", "affordability"] },
+        { "field": "interests", "includesAny": ["bto", "sbf", "open-booking", "hdb-resale"] }
+      ]
+    },
+    "outcome": {
+      "title": "Compare the HDB loan path",
+      "summary": "For HDB purchases, HDB loan eligibility and loan amount should be checked through HFE and HDB credit assessment before assuming affordability.",
+      "priority": 35,
+      "factIds": ["fact-hdb-loan-hfe-and-ltv", "fact-hdb-vs-bank-downpayment"],
+      "actions": [
+        "Use HFE to check whether an HDB loan is available and what loan amount HDB assesses.",
+        "Show the HDB-loan downpayment workflow separately from bank-loan downpayment because timing and letter requirements differ."
+      ],
+      "status": "verified-official",
+      "caveat": "HDB loan outputs remain provisional until HDB confirms eligibility, loan amount, and purchase-specific conditions."
+    }
+  },
+  {
+    "id": "rule-bank-loan-path",
+    "description": "Show bank/FI loan workflow and caveats.",
+    "when": {
+      "any": [
+        { "field": "loanPreference", "equals": "bank-loan" },
+        { "field": "needs", "includesAny": ["loans", "downpayment", "affordability"] },
+        { "field": "interests", "includesAny": ["ec", "private-condo", "landed"] }
+      ]
+    },
+    "outcome": {
+      "title": "Compare the bank loan path",
+      "summary": "Bank and financial-institution loans need lender approval and a Letter of Offer at the relevant HDB purchase stage.",
+      "priority": 36,
+      "factIds": ["fact-bank-loan-letter-and-downpayment"],
+      "actions": [
+        "Ask whether the user wants HDB loan, bank/FI loan, or no housing loan.",
+        "Track IPA/Letter of Offer, cash component, CPF usage, rate type, lock-in period, and lender assessment separately from HDB eligibility."
+      ],
+      "status": "verified-official",
+      "caveat": "This engine should not approve or quote a bank loan; banks and MAS-regulated rules determine the final loan offer."
+    }
+  },
+  {
+    "id": "rule-loan-refinance-planning",
+    "description": "Show loan comparison and refinance planning when loan help is requested.",
+    "when": {
+      "any": [
+        { "field": "needs", "includesAny": ["loans", "refinance", "affordability"] },
+        { "field": "journeyStage", "equals": "upgrading" }
+      ]
+    },
+    "outcome": {
+      "title": "Build a loan and refinance decision plan",
+      "summary": "Compare HDB loan, bank/FI loan, and refinancing using payment savings, switching costs, one-way refinance constraints, and first-timer privilege opportunity cost.",
+      "priority": 37,
+      "factIds": ["fact-loan-choice-sustainability", "fact-hdb-refinance-one-way", "fact-first-timer-privilege-opportunity-cost"],
+      "actions": [
+        "Estimate monthly instalment, total interest, switching costs, lock-in risk, and CPF/cash implications for each loan path.",
+        "Before using first-timer privileges, price the value of grants, ballot priority, future subsidy access, resale levy exposure, and the option to wait."
+      ],
+      "status": "verified-official",
+      "caveat": "The calculator can rank scenarios mathematically, but the final plan still depends on HDB/FI assessment and current lender offers."
+    }
+  },
+  {
+    "id": "rule-resale-process",
+    "description": "Show resale process and valuation checks for HDB resale buyers or valuers.",
+    "when": {
+      "any": [
+        { "field": "interests", "includesAny": ["hdb-resale"] },
+        { "field": "journeyStage", "equals": "valuing" },
+        { "field": "needs", "includesAny": ["valuation", "market-data"] }
+      ]
+    },
+    "outcome": {
+      "title": "Use resale process plus market comparison",
+      "summary": "For HDB resale, pair the official resale purchase flow with official resale transaction data for indicative market comparison.",
+      "priority": 30,
+      "factIds": ["fact-resale-process-stages", "fact-hdb-resale-data-indicative"],
+      "actions": [
+        "Compare recent transactions by town, flat type, storey range, floor area, model, and remaining lease.",
+        "Keep dataset comparison separate from HDB valuation or formal financing decisions."
+      ],
+      "status": "verified-official",
+      "caveat": "Resale comparisons are not valuations; prices depend on unit-specific factors and HDB/bank assessment."
+    }
+  },
+  {
+    "id": "rule-mature-estates-modern-classification",
+    "description": "Explain mature/non-mature context and current Standard/Plus/Prime classification.",
+    "when": {
+      "any": [
+        { "field": "interests", "includesAny": ["bto", "sbf", "open-booking"] },
+        { "field": "needs", "includesAny": ["estate-classification", "mature-estates"] }
+      ]
+    },
+    "outcome": {
+      "title": "Use Standard, Plus, and Prime for new BTO projects",
+      "summary": "For current new-flat guidance, explain that HDB shifted from mature/non-mature estate framing to Standard, Plus, and Prime classifications for new BTO projects.",
+      "priority": 38,
+      "factIds": ["fact-standard-plus-prime-replaced-mature", "fact-plus-prime-extra-conditions", "fact-singles-standard-plus-prime-access"],
+      "actions": [
+        "Ask users whether they are comparing older mature/non-mature estate concepts, current BTO classifications, or resale towns.",
+        "For Plus and Prime flats, surface longer MOP, whole-flat rental restrictions, and project-specific subsidy recovery caveats."
+      ],
+      "status": "verified-official",
+      "caveat": "Project classification, subsidy recovery, and resale/rental conditions must be checked against the exact launch and flat type."
+    }
+  },
+  {
+    "id": "rule-cpf-guidance",
+    "description": "Show CPF OA housing guidance when CPF, affordability, or downpayment is requested.",
+    "when": {
+      "any": [
+        { "field": "needs", "includesAny": ["cpf", "downpayment", "affordability"] }
+      ]
+    },
+    "outcome": {
+      "title": "Check CPF OA usage and cash timing",
+      "summary": "CPF OA can support eligible housing payments, but rules differ by property type and loan choice.",
+      "priority": 40,
+      "factIds": ["fact-cpf-oa-housing-use"],
+      "actions": [
+        "Separate cash-only payments from CPF-eligible payments.",
+        "Check property type, loan type, valuation limits, and CPF withdrawal limits before assuming CPF can cover a cost."
+      ],
+      "status": "verified-official",
+      "caveat": "CPF Board's rules and the member's CPF position determine actual usable CPF amount."
+    }
+  },
+  {
+    "id": "rule-stamp-duty",
+    "description": "Show BSD/ABSD for any buying or upgrading journey.",
+    "when": {
+      "any": [
+        { "field": "journeyStage", "equals": "buying" },
+        { "field": "journeyStage", "equals": "upgrading" },
+        { "field": "needs", "includesAny": ["stamp-duty", "costs"] }
+      ]
+    },
+    "outcome": {
+      "title": "Model BSD and ABSD early",
+      "summary": "Stamp duties can materially affect cash needs. BSD uses purchase price or market value, whichever is higher; ABSD depends on profile and property count.",
+      "priority": 50,
+      "factIds": ["fact-bsd-base", "fact-absd-profile-dependent"],
+      "actions": [
+        "Collect buyer profile, residency, purchase date, property count, and whether the purchase is joint or through a trust/entity.",
+        "Use IRAS rules or calculator for exact duty computations."
+      ],
+      "status": "verified-official",
+      "caveat": "ABSD remission/refund and special ownership scenarios need IRAS-specific review."
+    }
+  },
+  {
+    "id": "rule-private-ec-market-data",
+    "description": "Route private, landed, condo, and EC users to URA data.",
+    "when": {
+      "any": [
+        { "field": "interests", "includesAny": ["ec", "private-condo", "landed"] },
+        { "field": "needs", "includesAny": ["private-market-data"] }
+      ]
+    },
+    "outcome": {
+      "title": "Use URA data for private and EC market checks",
+      "summary": "Private residential and EC market analysis should use URA official data, with API refresh rules recorded.",
+      "priority": 60,
+      "factIds": ["fact-ura-private-transaction-data"],
+      "actions": [
+        "Use URA for private transaction, rental, developer sales, pipeline, and time-series context.",
+        "Record whether a result came from public URA pages, data.gov.sg aggregates, or authenticated URA APIs."
+      ],
+      "status": "verified-official",
+      "caveat": "Some URA datasets require API credentials or subscription access; availability varies by dataset."
+    }
+  },
+  {
+    "id": "rule-mas-loan-policy-review",
+    "description": "Block numeric financing rules until official MAS loan-rule sources are manually confirmed.",
+    "when": {
+      "any": [
+        { "field": "needs", "includesAny": ["loans", "affordability", "downpayment"] }
+      ]
+    },
+    "outcome": {
+      "title": "Verify MAS loan-rule source before showing numbers",
+      "summary": "The engine should not show numeric LTV, TDSR, or MSR rules until the exact official MAS regulatory source is confirmed.",
+      "priority": 45,
+      "factIds": ["fact-mas-loan-rules-review-needed"],
+      "actions": [
+        "Manually review the official MAS notice or replacement page for current LTV, TDSR, and MSR wording.",
+        "After review, encode numeric rules separately from the source registry and keep bank assessment caveats attached."
+      ],
+      "status": "manual-review-needed",
+      "caveat": "This MVP intentionally withholds numeric loan-limit claims until MAS source review is complete."
+    }
+  }
+]

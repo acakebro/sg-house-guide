@@ -1,0 +1,209 @@
+[
+  {
+    "id": "fact-hfe-is-gating-step",
+    "claim": "For HDB flat journeys, users should plan and apply for an HDB Flat Eligibility (HFE) letter early before proceeding with buying steps.",
+    "sourceIds": ["hdb-hfe-letter"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The HFE outcome is determined by HDB using the applicant's full household, income, citizenship, ownership, and financing information."
+  },
+  {
+    "id": "fact-hdb-buying-routes",
+    "claim": "HDB's buying guidance covers flat, grant, and loan eligibility, financial planning, BTO/SBF/open booking, resale flats, ECs, singles, seniors, and housing loans.",
+    "sourceIds": ["hdb-buying-flat"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The hub page is a navigation source; route-specific eligibility must be checked against the linked HDB pages and HFE assessment."
+  },
+  {
+    "id": "fact-singles-route-exists",
+    "claim": "HDB has a singles buying route for buying an HDB flat on one's own, and a route for two or more singles buying with up to three other singles.",
+    "sourceIds": ["hdb-singles"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The specific flat type, grant, loan, income, ownership, and household conditions require HDB/HFE assessment."
+  },
+  {
+    "id": "fact-new-flat-process-stages",
+    "claim": "The new HDB flat process should guide users through eligibility, modes of sale, application, booking, signing the Agreement for Lease, key collection, and post-purchase conditions.",
+    "sourceIds": ["hdb-new-flat-process"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The exact steps and deadlines can vary by sales exercise and HDB instructions."
+  },
+  {
+    "id": "fact-resale-process-stages",
+    "claim": "The HDB resale flat process should guide users through resale planning, Option to Purchase, Request for Value, resale application, approval, and completion.",
+    "sourceIds": ["hdb-resale-process"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "HDB may review eligibility and transaction documents before accepting or approving a resale application."
+  },
+  {
+    "id": "fact-hdb-loan-assessed",
+    "claim": "An HDB housing loan requires eligibility and credit assessment, and the final loan amount depends on HDB's assessment.",
+    "sourceIds": ["hdb-housing-loan", "hdb-hfe-letter"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Loan eligibility and amount are not guaranteed by this guide; HDB's HFE and credit assessment are authoritative."
+  },
+  {
+    "id": "fact-cpf-oa-housing-use",
+    "claim": "CPF Ordinary Account savings can be used for eligible housing-related payments for HDB flats and private residential properties in Singapore.",
+    "sourceIds": ["cpf-using-cpf-for-home", "cpf-downpayment-faq"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "CPF usage is subject to CPF rules, property type, loan type, valuation/withdrawal limits, and CPF Board approval."
+  },
+  {
+    "id": "fact-bsd-base",
+    "claim": "Buyer's Stamp Duty is computed on the purchase price or market value of the property, whichever is higher.",
+    "sourceIds": ["iras-bsd"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Mixed-use, trusts, remissions, and non-standard transactions can require specific IRAS treatment."
+  },
+  {
+    "id": "fact-absd-profile-dependent",
+    "claim": "Additional Buyer's Stamp Duty depends on buyer profile, residency status, residential property count, and purchase or acquisition date.",
+    "sourceIds": ["iras-absd"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "ABSD has exceptions and remission rules; users should verify their exact case with IRAS or a qualified adviser."
+  },
+  {
+    "id": "fact-hdb-resale-data-indicative",
+    "claim": "The data.gov.sg HDB resale flat prices dataset is official transaction data, but resale prices should be treated as indicative because actual prices depend on many factors.",
+    "sourceIds": ["data-gov-hdb-resale-prices"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Do not treat dataset comparisons as a valuation. HDB's official resale transaction lookup and professional valuation may still be needed."
+  },
+  {
+    "id": "fact-ura-private-transaction-data",
+    "claim": "URA provides official private residential and executive condominium market data, including transactions, rentals, developers' sales, pipeline supply, and time series statistics.",
+    "sourceIds": ["ura-private-residential-data", "ura-api-private-transactions", "ura-data-release-calendar"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Some URA APIs require access keys and tokens, and private transaction data refresh timing depends on URA's published update schedule."
+  },
+  {
+    "id": "fact-mas-loan-rules-review-needed",
+    "claim": "Loan-to-value, Total Debt Servicing Ratio, and Mortgage Servicing Ratio guidance should be sourced from official MAS regulatory materials before numeric borrowing rules are shown.",
+    "sourceIds": ["mas-notice-645"],
+    "effectiveDate": null,
+    "status": "manual-review-needed",
+    "confidence": "medium",
+    "caveat": "The official MAS notice URL needs manual review because the page was unavailable during automated source capture."
+  },
+  {
+    "id": "fact-first-timer-ehg-maxima",
+    "claim": "Eligible first-timer families and singles may benefit from the Enhanced CPF Housing Grant; HDB's October 2024 release states the maximum EHG was increased to $120,000 for families and $60,000 for singles.",
+    "sourceIds": ["hdb-oct-2024-bto-framework"],
+    "effectiveDate": "2024-08-20",
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Actual grant eligibility and amount depend on HFE assessment, household income, work history, citizenship, flat type, lease coverage, and other HDB conditions."
+  },
+  {
+    "id": "fact-first-timer-bto-allocation",
+    "claim": "HDB BTO sales exercises allocate a higher share of flat supply to first-timer applicants than second-timer applicants; exact allocation depends on flat classification, flat type, and the specific exercise.",
+    "sourceIds": ["hdb-feb-2026-bto-annex"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Quota examples in exercise annexes are exercise-specific and should be checked against the current launch."
+  },
+  {
+    "id": "fact-hdb-loan-hfe-and-ltv",
+    "claim": "For new HDB flats, buyers taking an HDB housing loan need HDB loan eligibility through HFE, and HDB's sales-exercise annexes state that the HDB housing loan LTV limit is 75% from the October 2024 BTO exercise.",
+    "sourceIds": ["hdb-housing-loan", "hdb-hfe-letter", "hdb-feb-2026-bto-annex"],
+    "effectiveDate": "2024-10-01",
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The actual loan amount is subject to HDB's credit assessment, remaining lease, buyer profile, CPF usage, and prevailing rules for the specific purchase."
+  },
+  {
+    "id": "fact-bank-loan-letter-and-downpayment",
+    "claim": "For HDB purchases financed by a bank or other financial institution, HDB materials require a bank Letter of Offer at the relevant purchase stage, and new-flat exercise annexes state a 20% downpayment for FI loans at Agreement for Lease signing.",
+    "sourceIds": ["hdb-hfe-letter", "hdb-feb-2026-bto-annex", "hdb-otp-important-notes"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Bank approval, loan amount, interest rate, lock-in terms, LTV, TDSR/MSR, and cash/CPF split depend on the financial institution and applicable MAS/CPF/HDB rules."
+  },
+  {
+    "id": "fact-hdb-vs-bank-downpayment",
+    "claim": "HDB sales-exercise annexes distinguish downpayment at Agreement for Lease signing: 10% of the flat price for buyers taking an HDB housing loan and 20% for buyers taking a loan from a financial institution, subject to lower downpayment schemes where eligible.",
+    "sourceIds": ["hdb-feb-2026-bto-annex"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Downpayment treatment can differ for resale flats, staggered or deferred downpayment schemes, CPF availability, and future HDB exercises."
+  },
+  {
+    "id": "fact-standard-plus-prime-replaced-mature",
+    "claim": "For new BTO projects from the second half of 2024, HDB moved from the mature/non-mature estate framing to a Standard, Plus, and Prime classification based on locational attributes.",
+    "sourceIds": ["hdb-ndr-2023-classification", "hdb-oct-2024-bto-framework"],
+    "effectiveDate": "2024-10-16",
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Older flats, resale market descriptions, and historical policies may still refer to mature and non-mature estates, so the guide should show both concepts with context."
+  },
+  {
+    "id": "fact-plus-prime-extra-conditions",
+    "claim": "HDB states that Plus and Prime flats receive additional subsidies but come with tighter conditions, including a 10-year Minimum Occupation Period, whole-flat rental restrictions, and subsidy recovery upon resale.",
+    "sourceIds": ["hdb-oct-2024-bto-framework", "hdb-ndr-2023-classification"],
+    "effectiveDate": "2024-10-16",
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Exact subsidy recovery percentages and conditions are project-specific and must be checked against the relevant launch materials."
+  },
+  {
+    "id": "fact-singles-standard-plus-prime-access",
+    "claim": "HDB's October 2024 release states that eligible first-timer singles can apply for new 2-room Flexi flats across all locations where available, whether Standard, Plus, or Prime, whereas they were previously limited to non-mature estates.",
+    "sourceIds": ["hdb-oct-2024-bto-framework"],
+    "effectiveDate": "2024-10-16",
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "Availability depends on each launch, flat supply, flat type, classification, and full HDB eligibility."
+  },
+  {
+    "id": "fact-loan-choice-sustainability",
+    "claim": "HDB advises buyers to compare HDB and financial-institution loans, check eligibility and financing requirements, and minimise the housing loan amount and repayment period to save interest costs.",
+    "sourceIds": ["hdb-credit-to-finance-flat", "hdb-flat-grant-loan-eligibility"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "This guide can compare scenarios, but loan suitability depends on buyer cashflow, risk tolerance, lender terms, and HDB/FI assessment."
+  },
+  {
+    "id": "fact-hdb-refinance-one-way",
+    "claim": "An HDB housing loan can be refinanced with a financial institution, but HDB states that it cannot subsequently be refinanced back with HDB.",
+    "sourceIds": ["hdb-refinance-loan"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "A refinance decision should include bank approval, legal/valuation/admin costs, lock-in terms, rate reset risk, CPF usage, and the loss of the HDB-loan fallback."
+  },
+  {
+    "id": "fact-first-timer-privilege-opportunity-cost",
+    "claim": "HDB's purchase conditions define first-timer applicant/household treatment and first-timer privileges; using a housing subsidy or buying a subsidised flat can affect future first-timer treatment.",
+    "sourceIds": ["hdb-general-conditions-purchase", "hdb-oct-2024-bto-framework"],
+    "effectiveDate": null,
+    "status": "verified-official",
+    "confidence": "high",
+    "caveat": "The monetary opportunity cost is user-specific: it can include grants, priority treatment, resale levy exposure, future subsidy access, and the value of waiting for a better flat route."
+  }
+]

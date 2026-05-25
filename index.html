@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Singapore Housing Guidance Engine</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">MVP: policy and data engine</p>
+      <h1>Singapore Housing Guidance Engine</h1>
+      <p>
+        A traceable first pass for housing pathways. Every displayed step is tied to official source metadata,
+        a checked timestamp, a status label, and a caveat.
+      </p>
+    </header>
+
+    <main>
+      <form id="profile-form" class="panel scenario-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Your scenario</h2>
+            <p>Adjust this once; each tab will use the same profile in a different way.</p>
+          </div>
+        </div>
+
+        <div class="scenario-grid">
+          <label>
+            Household type
+            <select name="householdType">
+              <option value="single">Single</option>
+              <option value="couple">Couple</option>
+              <option value="family">Family</option>
+              <option value="senior">Senior</option>
+              <option value="existing-owner">Existing owner</option>
+            </select>
+          </label>
+
+          <label>
+            Citizenship profile
+            <select name="citizenship">
+              <option value="sc">Singapore Citizen</option>
+              <option value="spr">Singapore Permanent Resident</option>
+              <option value="foreigner">Foreigner</option>
+              <option value="mixed">Mixed household</option>
+            </select>
+          </label>
+
+          <label>
+            Age of main user
+            <input name="age" type="number" min="18" max="120" value="35">
+          </label>
+
+          <label>
+            Buyer status
+            <select name="buyerStatus">
+              <option value="first-timer">First-time buyer</option>
+              <option value="existing-owner">Existing owner</option>
+              <option value="second-timer">Second-timer</option>
+              <option value="not-sure">Not sure</option>
+            </select>
+          </label>
+
+          <label>
+            Loan preference
+            <select name="loanPreference">
+              <option value="not-sure">Not sure yet</option>
+              <option value="hdb-loan">HDB housing loan</option>
+              <option value="bank-loan">Bank/FI loan</option>
+              <option value="no-loan">No housing loan</option>
+            </select>
+          </label>
+
+          <label>
+            Journey stage
+            <select name="journeyStage">
+              <option value="planning">Planning</option>
+              <option value="buying">Buying</option>
+              <option value="selling">Selling</option>
+              <option value="upgrading">Upgrading</option>
+              <option value="valuing">Valuing my home</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="scenario-grid scenario-grid-wide">
+          <fieldset>
+            <legend>Interested in</legend>
+            <label><input type="checkbox" name="interests" value="bto" checked> BTO</label>
+            <label><input type="checkbox" name="interests" value="sbf"> Sale of Balance Flats</label>
+            <label><input type="checkbox" name="interests" value="open-booking"> Open Booking</label>
+            <label><input type="checkbox" name="interests" value="hdb-resale" checked> HDB resale</label>
+            <label><input type="checkbox" name="interests" value="ec"> Executive Condominium</label>
+            <label><input type="checkbox" name="interests" value="private-condo"> Private condo</label>
+            <label><input type="checkbox" name="interests" value="landed"> Landed</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Need help with</legend>
+            <label><input type="checkbox" name="needs" value="eligibility" checked> Eligibility</label>
+            <label><input type="checkbox" name="needs" value="grants"> Grants</label>
+            <label><input type="checkbox" name="needs" value="cpf" checked> CPF</label>
+            <label><input type="checkbox" name="needs" value="downpayment" checked> Downpayment</label>
+            <label><input type="checkbox" name="needs" value="loans" checked> Loans</label>
+            <label><input type="checkbox" name="needs" value="refinance" checked> Refinance plan</label>
+            <label><input type="checkbox" name="needs" value="estate-classification" checked> Mature estates / Standard, Plus, Prime</label>
+            <label><input type="checkbox" name="needs" value="stamp-duty"> Stamp duty</label>
+            <label><input type="checkbox" name="needs" value="valuation"> Valuation</label>
+            <label><input type="checkbox" name="needs" value="market-data"> HDB market data</label>
+            <label><input type="checkbox" name="needs" value="private-market-data"> Private market data</label>
+          </fieldset>
+        </div>
+      </form>
+
+      <section class="panel workspace-panel">
+        <div class="tabs" role="tablist" aria-label="Housing guide sections">
+          <button class="tab is-active" type="button" data-tab="guide">Guide</button>
+          <button class="tab" type="button" data-tab="loans">Loans</button>
+          <button class="tab" type="button" data-tab="checklist">Checklist</button>
+          <button class="tab" type="button" data-tab="glossary">Glossary</button>
+          <button class="tab" type="button" data-tab="sources">Sources</button>
+        </div>
+
+        <div id="trust-summary" class="trust-strip">Loading sourced guidance...</div>
+
+        <div class="tab-panel is-active" id="tab-guide"></div>
+
+        <div class="tab-panel" id="tab-loans">
+          <div class="loan-layout">
+            <form id="loan-form" class="loan-inputs">
+              <h2>Loan comparison</h2>
+              <label>
+                Loan amount
+                <input name="loanAmount" type="number" min="0" step="1000" value="450000">
+              </label>
+              <label>
+                Remaining tenure / target tenure (years)
+                <input name="loanYears" type="number" min="1" max="30" step="1" value="25">
+              </label>
+              <label>
+                HDB loan rate (% p.a.)
+                <input name="hdbRate" type="number" min="0" step="0.01" value="2.60">
+              </label>
+              <label>
+                Bank/FI package rate (% p.a.)
+                <input name="bankRate" type="number" min="0" step="0.01" value="3.10">
+              </label>
+              <label>
+                Refinanced bank rate (% p.a.)
+                <input name="refiRate" type="number" min="0" step="0.01" value="2.80">
+              </label>
+              <label>
+                Refinance / legal / valuation costs
+                <input name="switchingCosts" type="number" min="0" step="100" value="3000">
+              </label>
+              <label>
+                First-timer privilege value to protect
+                <input name="firstTimerValue" type="number" min="0" step="1000" value="60000">
+              </label>
+            </form>
+            <div id="loan-output"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-checklist"></div>
+        <div class="tab-panel" id="tab-glossary"></div>
+        <div class="tab-panel" id="tab-sources">
+          <h2>Source registry in this scenario</h2>
+          <ul id="source-list"></ul>
+        </div>
+
+        <noscript>This guide needs JavaScript enabled to evaluate the policy rules.</noscript>
+      </section>
+    </main>
+
+    <script src="./src/policy-data.js"></script>
+    <script src="./src/browser-app.js"></script>
+  </body>
+</html>
